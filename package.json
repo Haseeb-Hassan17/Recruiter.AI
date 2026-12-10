@@ -1,4 +1,11 @@
 {
+  "private": true,
+  "scripts": {
+    "db:new": "supabase migration new",
+    "db:list": "supabase migration list --remote",
+    "db:push:dry": "supabase db push --remote --dry-run",
+    "db:push": "supabase db push --remote"
+  },
   "devDependencies": {
     "supabase": "^3.5.0"
   }
