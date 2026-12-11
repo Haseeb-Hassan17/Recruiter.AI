@@ -1,0 +1,40 @@
+Phase 0 – Finish the foundation
+Confirm backend/.env is correct and is git-ignored. Don't commit secrets.
+Apply the migration with supabase db push, then verify the tables.
+Add RLS policies and a private resumes Storage bucket. The migration has no RLS yet.
+Create a Supabase Auth HR user for testing.
+Fill in the README with setup steps. Make sure pytest passes and npm run dev runs.
+
+Phase 1 – Auth (everything else depends on it)
+Backend: verify the Supabase JWT in a get_current_user dependency, and add GET /me.
+Frontend: add a login page, an auth context or session handling, protected routes, and an API client that attaches the token.
+
+Phase 2 – Jobs CRUD (first complete vertical slice)
+Backend: add the job schemas, service and routes (create, list, get, update, status change, archive), plus tests.
+Frontend: build the jobs list, create/edit form and detail page.
+
+Phase 3 – Candidates and resumes
+Backend: candidate CRUD with duplicate-email handling.
+Resume upload: validate PDF/DOCX, store the file in Supabase Storage, and save metadata and a checksum. Use signed URLs for download.
+Text extraction: pull text from PDF/DOCX into extracted_text.
+Frontend: candidate list and detail pages with a resume upload UI.
+
+Phase 4 – Applications and pipeline
+Backend: link candidate to job, with status transitions and notes.
+Frontend: a per-job applicant list or Kanban board, plus filters and search.
+At this point you have a working non-AI ATS (the "MVC core").
+
+Phase 5 – AI layer (add incrementally)
+Add an ai_tasks table and a background worker or queue so AI calls don't block requests.
+Resume parsing into structured data (skills, experience) using an LLM, with a candidate_skills table.
+Job requirement extraction (job_requirements).
+Candidate-to-job scoring and evaluations with explanations.
+Embeddings with pgvector (resume_chunks) for semantic search and matching.
+Human review (review_records): HR approves or overrides AI decisions.
+
+Phase 6 – Workflow and hardening
+Interviews: scheduling and feedback.
+Audit logs, error handling, rate limiting and input validation.
+Test coverage, CI, and Docker or deployment setup.
+
+Rule for each step: finish the migration, backend, tests and frontend for one feature before starting the next, and commit after each.
