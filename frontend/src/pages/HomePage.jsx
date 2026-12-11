@@ -1,0 +1,26 @@
+import { useEffect, useState } from 'react'
+import { useAuth } from '../auth/auth-context'
+import { api } from '../lib/api'
+
+export default function HomePage() {
+  const { signOut } = useAuth()
+  const [me, setMe] = useState(null)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    api.me().then(setMe).catch((e) => setError(e.message))
+  }, [])
+
+  return (
+    <main style={{ maxWidth: 640, margin: '60px auto', padding: 24 }}>
+      <h1>Dashboard</h1>
+      {error && <p role="alert" style={{ color: 'crimson' }}>API error: {error}</p>}
+      {me && (
+        <p>
+          Signed in as <strong>{me.email}</strong> (verified by the backend)
+        </p>
+      )}
+      <button type="button" onClick={signOut}>Sign out</button>
+    </main>
+  )
+}

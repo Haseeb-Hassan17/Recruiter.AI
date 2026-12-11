@@ -81,3 +81,9 @@ backend/    FastAPI app and tests
 frontend/   React + Vite app
 supabase/   Supabase CLI config and SQL migrations
 ```
+
+## Auth (Phase 1)
+
+- Backend verifies Supabase JWTs via JWKS (`app/core/security.py`); `GET /me` returns the caller.
+- Frontend: copy `frontend/.env.example` to `frontend/.env` and fill in the Supabase URL + anon key; log in at `/login`.
+

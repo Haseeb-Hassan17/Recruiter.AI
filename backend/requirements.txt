@@ -7,3 +7,5 @@ pydantic-settings==2.6.*
 # dev / test
 pytest==8.3.*
 httpx==0.28.*
+
+pyjwt[crypto]==2.*
