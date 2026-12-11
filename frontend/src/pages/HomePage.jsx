@@ -8,7 +8,14 @@ export default function HomePage() {
   const [error, setError] = useState('')
 
   useEffect(() => {
-    api.me().then(setMe).catch((e) => setError(e.message))
+    let ignore = false
+    api
+      .me()
+      .then((data) => !ignore && setMe(data))
+      .catch((e) => !ignore && setError(e.message))
+    return () => {
+      ignore = true
+    }
   }, [])
 
   return (
