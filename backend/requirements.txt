@@ -7,5 +7,6 @@ pydantic-settings==2.6.*
 # dev / test
 pytest==8.3.*
 httpx==0.28.*
+aiosqlite==0.20.*   # in-memory DB for service/route tests
 
 pyjwt[crypto]==2.*

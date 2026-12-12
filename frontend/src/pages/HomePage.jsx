@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useAuth } from '../auth/auth-context'
 import { api } from '../lib/api'
 
@@ -27,6 +28,9 @@ export default function HomePage() {
           Signed in as <strong>{me.email}</strong> (verified by the backend)
         </p>
       )}
+      <p style={{ margin: '16px 0' }}>
+        <Link to="/jobs">Manage jobs →</Link>
+      </p>
       <button type="button" onClick={signOut}>Sign out</button>
     </main>
   )
