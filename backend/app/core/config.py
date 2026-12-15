@@ -29,6 +29,11 @@ class Settings(BaseSettings):
 
     supabase_url: str
     supabase_jwks_url: str
+    # Server-side only key used by the backend to talk to Supabase Storage.
+    # NEVER expose it to the frontend. Empty = uploads/downloads return 503.
+    supabase_service_role_key: str = ""
+    resumes_bucket: str = "resumes"
+    signed_url_ttl_seconds: int = 300
 
     @property
     def cors_origins(self) -> list[str]:

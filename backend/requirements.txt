@@ -10,3 +10,9 @@ httpx==0.28.*
 aiosqlite==0.20.*   # in-memory DB for service/route tests
 
 pyjwt[crypto]==2.*
+
+# Phase 3: resume upload + text extraction (httpx, a dev dep above, is also used at runtime
+# to talk to Supabase Storage)
+python-multipart==0.0.*
+pypdf==5.*
+python-docx==1.*

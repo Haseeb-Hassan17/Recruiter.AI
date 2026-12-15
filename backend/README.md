@@ -67,3 +67,10 @@ SQLAlchemy models must mirror the migrated tables. Never call `Base.metadata.cre
 | `APP_ENV` | local / development / staging / production / test |
 | `LOG_LEVEL` | DEBUG / INFO / WARNING / ERROR |
 | `CORS_ORIGINS` | Comma-separated allowed frontend origins |
+
+## Phase 3: candidates and resumes
+
+- Needs `SUPABASE_SERVICE_ROLE_KEY` in `backend/.env` (server-side only, never in the frontend).
+- `pip install -r requirements.txt` adds `pypdf`, `python-docx` and `python-multipart`.
+- Endpoints: `/candidates` (CRUD) and `/candidates/{id}/resumes` (upload, detail, `/download` signed URL).
+- No new migration: the `candidates` and `resumes` tables and the private `resumes` bucket already exist.

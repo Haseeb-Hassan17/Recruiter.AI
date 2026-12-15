@@ -31,6 +31,9 @@ export default function HomePage() {
       <p style={{ margin: '16px 0' }}>
         <Link to="/jobs">Manage jobs →</Link>
       </p>
+      <p style={{ margin: '16px 0' }}>
+        <Link to="/candidates">Manage candidates →</Link>
+      </p>
       <button type="button" onClick={signOut}>Sign out</button>
     </main>
   )
